@@ -1,6 +1,6 @@
-# ÇEDA web sitesi — tasarım notu (v2)
+# ÇEDA web sitesi — tasarım notu (v3)
 
-Müşteri geri bildirimi: ilk sürüm "yapay zekâ yapımı" görünüyordu. v2'de sade, kurumsal bir yerel işletme sitesi düzenine geçildi.
+v2 (sade kurumsal) yerine kullanıcı v1 tarzını tercih etti. v3 = v1 tarzı + gerçek logo, üst bilgi şeridi, bilgi satırı; yapay zekâ görselleri yok.
 
 - Gerçek logo (Instagram profil logosundan kesildi), gerçek merkez fotoğrafları. Yapay zekâ ile üretilmiş tanıtım görselleri (cephe, hobi bahçesi, sarı oyun evi, logo duvarı) kaldırıldı.
 - Yazı tipi: Montserrat (logodaki yazıyla uyumlu) + Source Sans 3. El yazısı ve süslü serif yok.
