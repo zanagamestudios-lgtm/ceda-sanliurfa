@@ -1,6 +1,36 @@
 (function () {
   var WA = "905304278163";
 
+  // ---- Demo koruması (teslimde DEMO = false yapılır) ----
+  var DEMO = true;
+  var IZINLI = ["zanagamestudios-lgtm.github.io", "localhost", "127.0.0.1"];
+  var STUDYO = "Zana Game Studios";
+
+  if (DEMO) {
+    document.documentElement.classList.add("is-demo");
+
+    // Üst şerit
+    var bar = document.createElement("div");
+    bar.className = "demo-bar";
+    bar.setAttribute("role", "note");
+    bar.textContent = "Demo önizleme. Bu tasarım " + STUDYO + " tarafından ÇEDA için hazırlanmıştır, izinsiz kopyalanamaz.";
+    document.body.prepend(bar);
+
+    // Görselleri sürükleyip kaydetmeyi zorlaştır
+    document.querySelectorAll("img").forEach(function (im) { im.setAttribute("draggable", "false"); });
+    document.addEventListener("contextmenu", function (e) { if (e.target.tagName === "IMG") e.preventDefault(); });
+
+    // Başka bir adrese kopyalanırsa (ya da sayfa bilgisayara kaydedilip açılırsa) siteyi kilitle
+    if (IZINLI.indexOf(location.hostname) === -1) {
+      var lock = document.createElement("div");
+      lock.className = "demo-lock";
+      lock.innerHTML = "<div><p class='demo-lock-t'>Bu tasarım " + STUDYO + "'a aittir.</p>" +
+        "<p>Bu sayfa izinsiz kopyalanmış bir demo sürümüdür. Kullanım hakkı için tasarımcıyla iletişime geçin.</p></div>";
+      document.body.appendChild(lock);
+      document.body.style.overflow = "hidden";
+    }
+  }
+
   // Header border on scroll
   var header = document.querySelector(".site-header");
   var onScroll = function () { header.classList.toggle("scrolled", window.scrollY > 8); };
@@ -40,6 +70,13 @@
     var okTel = check(tel, "tel-err", tel.value.replace(/\D/g, "").length >= 10);
     if (!okAd) { ad.focus(); return; }
     if (!okTel) { tel.focus(); return; }
+
+    if (DEMO) {
+      var note = form.querySelector(".form-note");
+      note.textContent = "Bu bir demo sürümüdür. Form, site teslim edildiğinde çalışır.";
+      note.classList.add("demo-msg");
+      return;
+    }
 
     var lines = [
       "Merhaba ÇEDA, ücretsiz ön görüşme almak istiyorum.",
