@@ -50,6 +50,26 @@
   nav.addEventListener("click", function (e) { if (e.target.closest("a")) setMenu(false); });
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") setMenu(false); });
 
+  // Menüde bulunulan bölümü işaretle
+  var links = {};
+  nav.querySelectorAll('a[href^="#"]:not(.btn)').forEach(function (a) { links[a.getAttribute("href").slice(1)] = a; });
+  if ("IntersectionObserver" in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (!en.isIntersecting) return;
+        if (en.target.classList.contains("hero")) {
+          Object.keys(links).forEach(function (k) { links[k].classList.remove("is-active"); });
+          return;
+        }
+        if (!links[en.target.id]) return;
+        Object.keys(links).forEach(function (k) { links[k].classList.toggle("is-active", k === en.target.id); });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px" });
+    Object.keys(links).forEach(function (id) { var el = document.getElementById(id); if (el) io.observe(el); });
+    var heroEl = document.querySelector(".hero");
+    if (heroEl) io.observe(heroEl);
+  }
+
   // Year
   var y = document.getElementById("yil");
   if (y) y.textContent = new Date().getFullYear();
